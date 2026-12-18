@@ -47,9 +47,9 @@ Opened in Claude Code, Cursor, VS Code or Codex, the clone also starts a local M
 
 Each law's commit is dated at noon, Fiji time (UTC+12), on the day laws.gov.fj gives as the law's last update, and carries it in its `Consolidated:` trailer:
 
-- it is the day of the consolidation, not the day any amendment took effect, and not proof that the text was in force that day; commencement days are in each Table of Amendments and effective days in the history notes, and `data/amendments.csv` keeps both as printed;
+- it is the day of the consolidation, not the day any amendment took effect, and not proof that the text was in force that day; commencement days are in each Table of Amendments and effective days in the history notes, and `data/amendments.csv` keeps both as printed. From 2026-12-18 a correction commit per law (`Kind: correction`, `Supersedes:` the law's commit) records the day its text as held took effect, `In-force:`, the latest commencement those print for the law or a change to it, quoted in `In-force-basis:`; where the site prints only the year of the Legal Notice, the day is the year's first and `In-force-precision: year` says so. Laws with no such day are listed in the commit message;
 - for the 257 laws the site gives no date, the day the text was retrieved, 2026-10-28 (`Date-source: retrieved`);
-- git cannot store dates before 1970, so the 25 earlier commits are dated from 1970-01-01, one second apart, with the real day in `Consolidated:`. Ask for a date with global-law's `law.py show` (above), or with `tools/in_force_on.py` for a day from 2026-11-10; not with `git log --before`.
+- git cannot store dates before 1970, so the 25 earlier commits are dated from 1970-01-01, one second apart, with the real day in `Consolidated:`. Ask for a date with global-law's `law.py show` (above), or with `tools/in_force_on.py`, which follows the folders moved on 2026-11-10 and reads the in-force days of the correction commits; not with `git log --before`.
 
 Every law's commit is credited to the publisher, `Laws of Fiji (Office of the Attorney-General)` (`Kind: consolidated`): without the earlier text nobody can tell which words an amendment wrote. When a later consolidation changes the text, the change is credited to an amending law only where a new history note names one; otherwise it is the publisher's, as `Kind: unexplained`.
 
